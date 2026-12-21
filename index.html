@@ -3,10 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amandine Jala — Voice Actor</title>
-<meta name="description" content="Amandine Jala is a London-based French voice actor with a clear, warm, intimate, youthful voice, focused on character work and trained at The Showreel.">
+<title>Amandine Jala — French &amp; English Voice Artist, London</title>
+<meta name="description" content="Amandine Jala is a London-based voice artist, French native and fluent in English, with a clear, warm, intimate voice for commercial and narrative work. Home studio. Trained at The Showreel.">
+<link rel="canonical" href="https://vo.amandine-jala.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amandine Jala — French &amp; English Voice Artist, London">
+<meta property="og:description" content="French native, fluent in English. A clear, warm, intimate voice for commercial and narrative work. London-based with a home studio.">
+<meta property="og:url" content="https://vo.amandine-jala.com/">
+<meta property="og:image" content="https://vo.amandine-jala.com/headshot.jpg">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Amandine Jala",
+  "jobTitle": "Voice Artist",
+  "url": "https://vo.amandine-jala.com/",
+  "image": "https://vo.amandine-jala.com/headshot.jpg",
+  "email": "contact@amandine-jala.com",
+  "knowsLanguage": ["fr", "en"],
+  "address": { "@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB" },
+  "alumniOf": { "@type": "EducationalOrganization", "name": "The Showreel" }
+}
+</script>
 </head>
 <body>
 
@@ -26,110 +46,72 @@
   </nav>
 </header>
 
-<header class="hero hero-split">
+<main class="hero hero-split">
   <div class="hero-inner">
     <img class="headshot" src="headshot.jpg" alt="Amandine Jala">
 
     <div>
-      <span class="eyebrow">Voice Actor</span>
-      <h1 class="wordmark">Amandine Jala</h1>
-      <p class="tagline">A clear, warm, and intimate voice for character work.<br>French native, fluent in English, London-based.<br>Trained at The Showreel, with years of live character voicing as a tabletop Game Master.</p>
+      <span class="eyebrow">Amandine Jala</span>
+      <h1 class="wordmark">French &amp; English Voice Artist</h1>
+      <p class="tagline">A clear, warm, and intimate voice for commercial and narrative work.</p>
 
-      <div class="waveform" aria-hidden="true">
-        <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span>
-        <span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span>
-        <span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span>
-        <span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span>
-        <span style="--i:12"></span><span style="--i:13"></span><span style="--i:14"></span>
+      <!-- Audio is served via the gateway worker using data-track ids (see script.js). -->
+      <div class="reels">
+      <div class="reel">
+        <p class="player-label">Commercial reel <span class="tag lang fr" title="French" aria-label="French">FR</span><span class="tag lang en" title="English" aria-label="English">EN</span></p>
+        <div class="player">
+          <audio data-track="home-commercial" preload="none" controlsList="nodownload"></audio>
+          <button class="play-btn" aria-label="Play commercial reel">▶</button>
+          <div class="track"><div class="fill"></div></div>
+          <span class="time">1m27</span>
+        </div>
+        <p class="reel-note">Garnier · Galaxy Chocolate · Kia Picanto</p>
+      </div>
+
+      <div class="reel">
+        <p class="player-label">Narrative reel <span class="tag lang fr" title="French" aria-label="French">FR</span></p>
+        <div class="player">
+          <audio data-track="home-narrative" preload="none" controlsList="nodownload"></audio>
+          <button class="play-btn" aria-label="Play narrative reel">▶</button>
+          <div class="track"><div class="fill"></div></div>
+          <span class="time">54s</span>
+        </div>
+        <p class="reel-note">Air France</p>
+      </div>
       </div>
 
       <div class="btn-row">
-        <a href="demos.html" class="btn">Listen to My Demos</a>
+        <a href="demos.html" class="btn">All Demos</a>
         <a href="contact.html" class="btn outline">Get in Touch</a>
       </div>
     </div>
   </div>
-</header>
 
-<main class="container">
-
-  <section class="reveal">
-    <div class="stats">
-      <div class="stat">
-        <span class="value">25–35</span>
-        <span class="label">Vocal Range</span>
-      </div>
-      <div class="stat">
-        <span class="value">FR · EN</span>
-        <span class="label">French (Native) · English (Fluent)</span>
-      </div>
-      <div class="stat">
-        <span class="value">Character</span>
-        <span class="label">Gaming · Animation · Audiobooks</span>
-      </div>
-      <div class="stat">
-        <span class="value">+</span>
-        <span class="label">Commercial &amp; Narrative</span>
-      </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="value">25–35</span>
+      <span class="label">Vocal age range</span>
     </div>
-  </section>
-
-  <section class="reveal">
-    <div class="section-intro">
-      <span class="eyebrow">Demos</span>
-      <h2>Listen</h2>
-      <p>Commercial and narrative reels, with character work to come.</p>
+    <div class="stat">
+      <span class="value">FR · EN</span>
+      <span class="label">French native · English fluent</span>
     </div>
-    <!-- Audio is served via the gateway worker using data-track ids (see script.js). -->
-    <div class="cards">
-      <div class="card">
-        <div class="tags"><span class="tag">Commercial</span><span class="tag lang fr" title="French" aria-label="French">FR</span><span class="tag lang en" title="English" aria-label="English">EN</span></div>
-        <h3>Commercial Reel</h3>
-        <p>Garnier, Galaxy Chocolate and Kia Picanto.</p>
-        <div class="player">
-          <audio data-track="home-commercial" preload="none" controlsList="nodownload"></audio>
-          <button class="play-btn" aria-label="Play">▶</button>
-          <div class="track"><div class="fill"></div></div>
-          <span class="time">0:00</span>
-        </div>
-        <p style="margin-top: 16px;"><a href="demos.html#commercial" class="go">More commercial demos →</a></p>
-      </div>
-      <div class="card">
-        <div class="tags"><span class="tag">Narrative</span><span class="tag lang fr" title="French" aria-label="French">FR</span></div>
-        <h3>Air France</h3>
-        <p>Corporate read for a training programme.</p>
-        <div class="player">
-          <audio data-track="home-narrative" preload="none" controlsList="nodownload"></audio>
-          <button class="play-btn" aria-label="Play">▶</button>
-          <div class="track"><div class="fill"></div></div>
-          <span class="time">0:00</span>
-        </div>
-        <p style="margin-top: 16px;"><a href="demos.html#narrative" class="go">More narrative demos →</a></p>
-      </div>
-      <div class="card">
-        <span class="tag">Character</span>
-        <h3>Gaming, Animation &amp; Books</h3>
-        <p>Bringing characters to life with range and commitment — informed by years of live tabletop performance. Character reel coming soon.</p>
-        <p style="margin-top: 16px;"><a href="demos.html#character" class="go">About my character work →</a></p>
-      </div>
+    <div class="stat">
+      <span class="value">London</span>
+      <span class="label">UK time zone · UK &amp; EU</span>
     </div>
-  </section>
-
-  <section class="reveal">
-    <div class="card" style="max-width: 720px; margin: 0 auto; text-align: center;">
-      <span class="tag" style="align-self: center;">Also a Game Master</span>
-      <h3>Where the character work comes from</h3>
-      <p>Years spent running tabletop RPGs — Dungeons &amp; Dragons, Daggerheart, and others — as a Game Master voicing a full table of characters live, night after night. It's taught me to build characters fast, commit fully, and stay warm and present with an audience — skills I bring straight into the booth.</p>
-      <a href="about.html" style="align-self: center;" class="btn outline">More about Amandine →</a>
+    <div class="stat">
+      <span class="value">Home Studio</span>
+      <span class="label">Also at London studios</span>
     </div>
-  </section>
-
+  </div>
 </main>
 
 <footer class="site-footer">
   <div class="container">
     <p><a href="mailto:contact@amandine-jala.com">contact@amandine-jala.com</a></p>
     <p>&copy; <span data-year></span> Amandine Jala. All rights reserved.</p>
+    <p class="ai-notice">I do not consent to my voice, recordings or likeness being used to train, fine-tune or develop AI, machine-learning, voice-cloning or large language models.</p>
   </div>
 </footer>
 

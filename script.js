@@ -1,8 +1,13 @@
+// Marks JS as available, so CSS only hides .reveal sections when they can be revealed
+document.documentElement.classList.add('js');
+
 // Mobile nav toggle
 document.querySelectorAll('[data-nav-toggle]').forEach(function (btn) {
+  btn.setAttribute('aria-expanded', 'false');
   btn.addEventListener('click', function () {
     var links = document.querySelector('.nav-links');
-    links.classList.toggle('open');
+    var open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 });
 
@@ -34,10 +39,13 @@ var GATEWAY = 'https://gateway.morning-grass-4f3e.workers.dev';
 var TICKET_MARGIN_MS = 30000; // refresh a ticket that expires within 30s
 
 function formatTime(seconds) {
-  if (!isFinite(seconds)) return '0:00';
-  var m = Math.floor(seconds / 60);
-  var s = Math.floor(seconds % 60);
-  return m + ':' + (s < 10 ? '0' : '') + s;
+  // Durations read as '44s' or '1m27' (not clock-style, which looks like a time of day)
+  if (!isFinite(seconds)) return '0s';
+  var total = Math.max(0, Math.floor(seconds));
+  var m = Math.floor(total / 60);
+  var s = total % 60;
+  if (m === 0) return s + 's';
+  return m + 'm' + (s < 10 ? '0' : '') + s;
 }
 
 function ticketExpiryMs(url) {
@@ -59,6 +67,13 @@ document.querySelectorAll('.player').forEach(function (player) {
   var wantPlay = false;   // does the listener want it playing?
   var retried = false;    // one automatic ticket refresh per failure
 
+  // One place keeps the button icon and its pressed state in sync
+  function setPlaying(on) {
+    playBtn.textContent = on ? '❚❚' : '▶';
+    playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  setPlaying(false);
+
   // Light deterrent against casual saving (not real protection)
   player.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
@@ -66,6 +81,7 @@ document.querySelectorAll('.player').forEach(function (player) {
     wantPlay = false;
     player.classList.add('unavailable');
     playBtn.disabled = true;
+    playBtn.removeAttribute('aria-pressed');
     playBtn.innerHTML = '';
     if (track) track.style.display = 'none';
     if (timeEl) {
@@ -112,7 +128,7 @@ document.querySelectorAll('.player').forEach(function (player) {
         // Browser refused to start playback (e.g. no user gesture)
         if (err && err.name === 'NotAllowedError') {
           wantPlay = false;
-          playBtn.textContent = '▶';
+          setPlaying(false);
         }
       });
     }
@@ -120,7 +136,7 @@ document.querySelectorAll('.player').forEach(function (player) {
 
   function startPlayback() {
     wantPlay = true;
-    playBtn.textContent = '❚❚';
+    setPlaying(true);
     getTicket(false).then(function (url) {
       if (!wantPlay) return; // listener paused while the ticket was loading
       if (audio.getAttribute('src') !== url) setSource(url, audio.currentTime);
@@ -156,18 +172,20 @@ document.querySelectorAll('.player').forEach(function (player) {
     if (wantPlay) {
       wantPlay = false;
       audio.pause();
-      playBtn.textContent = '▶';
+      setPlaying(false);
     } else {
       startPlayback();
     }
   });
 
-  audio.addEventListener('pause', function () { wantPlay = false; playBtn.textContent = '▶'; });
-  audio.addEventListener('ended', function () { wantPlay = false; playBtn.textContent = '▶'; });
+  audio.addEventListener('pause', function () { wantPlay = false; setPlaying(false); });
+  audio.addEventListener('ended', function () { wantPlay = false; setPlaying(false); });
 
   audio.addEventListener('timeupdate', function () {
     if (fill && audio.duration) {
-      fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+      var pct = audio.currentTime / audio.duration * 100;
+      fill.style.width = pct + '%';
+      if (track) track.setAttribute('aria-valuenow', Math.round(pct));
     }
     if (timeEl) {
       timeEl.textContent = formatTime(audio.duration - audio.currentTime);
@@ -175,6 +193,24 @@ document.querySelectorAll('.player').forEach(function (player) {
   });
 
   if (track) {
+    // Make the seek bar usable by keyboard and screen readers
+    track.setAttribute('role', 'slider');
+    track.setAttribute('tabindex', '0');
+    track.setAttribute('aria-label', 'Seek');
+    track.setAttribute('aria-valuemin', '0');
+    track.setAttribute('aria-valuemax', '100');
+    track.setAttribute('aria-valuenow', '0');
+    track.addEventListener('keydown', function (e) {
+      if (!audio.duration) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+        audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+        audio.currentTime = Math.max(0, audio.currentTime - 5);
+      } else {
+        return;
+      }
+      e.preventDefault();
+    });
     track.addEventListener('click', function (e) {
       var rect = track.getBoundingClientRect();
       var ratio = (e.clientX - rect.left) / rect.width;
