@@ -44,7 +44,7 @@
       </div>
 
       <div class="btn-row">
-        <a href="demos.html" class="btn">Demo Reel: Coming Soon</a>
+        <a href="demos.html" class="btn">Listen to My Demos</a>
         <a href="contact.html" class="btn outline">Get in Touch</a>
       </div>
     </div>
@@ -69,7 +69,7 @@
       </div>
       <div class="stat">
         <span class="value">+</span>
-        <span class="label">Commercial &amp; Corporate</span>
+        <span class="label">Commercial &amp; Narrative</span>
       </div>
     </div>
   </section>
@@ -77,33 +77,17 @@
   <section class="reveal">
     <div class="section-intro">
       <span class="eyebrow">Demos</span>
-      <h2>Demo reel in progress</h2>
-      <p>My demo reel is being recorded on 14 December 2026 and will be added here shortly after.</p>
+      <h2>Listen</h2>
+      <p>Commercial and narrative reels, with character work to come.</p>
     </div>
-    <!--
-      Featured demo players are commented out until the demo reel is ready. To restore:
-      replace the placeholder audio URLs with your real hosted file URLs (same as
-      demos.html), then remove the comment markers around the cards below and the
-      "in progress" text above.
+    <!-- Audio is served via the gateway worker using data-track ids (see script.js). -->
     <div class="cards">
       <div class="card">
-        <span class="tag">Character</span>
-        <h3>Gaming, Animation &amp; Books</h3>
-        <p>Bringing characters to life with range and commitment — informed by years of live tabletop performance.</p>
-        <div class="player">
-          <audio src="https://your-audio-host.example.com/demos/character-gaming-reel.mp3" preload="none"></audio>
-          <button class="play-btn" aria-label="Play">▶</button>
-          <div class="track"><div class="fill"></div></div>
-          <span class="time">0:00</span>
-        </div>
-        <p style="margin-top: 16px;"><a href="demos.html#character" class="go">More character demos →</a></p>
-      </div>
-      <div class="card">
         <span class="tag">Commercial</span>
-        <h3>Ads &amp; Brand Voice</h3>
-        <p>Warm, clear, conversational reads that connect with an audience.</p>
+        <h3>Commercial Reel</h3>
+        <p>Garnier, Galaxy Chocolate and Kia Picanto.</p>
         <div class="player">
-          <audio src="https://your-audio-host.example.com/demos/commercial-reel.mp3" preload="none"></audio>
+          <audio data-track="home-commercial" preload="none" controlsList="nodownload"></audio>
           <button class="play-btn" aria-label="Play">▶</button>
           <div class="track"><div class="fill"></div></div>
           <span class="time">0:00</span>
@@ -111,19 +95,24 @@
         <p style="margin-top: 16px;"><a href="demos.html#commercial" class="go">More commercial demos →</a></p>
       </div>
       <div class="card">
-        <span class="tag">Corporate</span>
-        <h3>Training &amp; eLearning</h3>
-        <p>Polished, trustworthy narration for corporate and training content.</p>
+        <span class="tag">Narrative</span>
+        <h3>Air France</h3>
+        <p>Corporate read for a training programme.</p>
         <div class="player">
-          <audio src="https://your-audio-host.example.com/demos/corporate-reel.mp3" preload="none"></audio>
+          <audio data-track="home-narrative" preload="none" controlsList="nodownload"></audio>
           <button class="play-btn" aria-label="Play">▶</button>
           <div class="track"><div class="fill"></div></div>
           <span class="time">0:00</span>
         </div>
-        <p style="margin-top: 16px;"><a href="demos.html#corporate" class="go">More corporate demos →</a></p>
+        <p style="margin-top: 16px;"><a href="demos.html#narrative" class="go">More narrative demos →</a></p>
+      </div>
+      <div class="card">
+        <span class="tag">Character</span>
+        <h3>Gaming, Animation &amp; Books</h3>
+        <p>Bringing characters to life with range and commitment — informed by years of live tabletop performance. Character reel coming soon.</p>
+        <p style="margin-top: 16px;"><a href="demos.html#character" class="go">About my character work →</a></p>
       </div>
     </div>
-    -->
   </section>
 
   <section class="reveal">

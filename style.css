@@ -627,3 +627,35 @@ section {
   width: 36px;
   height: 36px;
 }
+
+/* ===== Demo track list ===== */
+.track-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(34, 30, 27, 0.12);
+}
+
+.track-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 240px) 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(34, 30, 27, 0.12);
+}
+
+.track-row h3 { margin: 0; }
+.track-row .player { margin-top: 0; }
+
+.track-note {
+  color: var(--text-soft);
+  font-style: italic;
+  padding: 16px 0;
+  margin: 0;
+  border-top: 1px solid rgba(34, 30, 27, 0.12);
+}
+
+@media (max-width: 720px) {
+  .track-row { grid-template-columns: 1fr; gap: 8px; }
+}
