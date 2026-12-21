@@ -638,14 +638,14 @@ section {
 
 .track-row {
   display: grid;
-  grid-template-columns: minmax(160px, 240px) 1fr;
+  grid-template-columns: minmax(160px, 320px) 1fr;
   align-items: center;
   gap: 24px;
   padding: 16px 0;
   border-bottom: 1px solid rgba(34, 30, 27, 0.12);
 }
 
-.track-row h3 { margin: 0; }
+.track-row h3 { margin: 0; white-space: nowrap; }
 .track-row .player { margin-top: 0; }
 
 .track-note {
@@ -658,4 +658,41 @@ section {
 
 @media (max-width: 720px) {
   .track-row { grid-template-columns: 1fr; gap: 8px; }
+}
+
+/* Language indicator pills */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tags .tag { margin-bottom: 0; }
+
+.tag.lang {
+  background: transparent;
+  color: var(--text-soft);
+  border: 1px solid rgba(34, 30, 27, 0.25);
+  padding: 3px 10px;
+}
+
+.tag.lang.fr {
+  color: #34548C;
+  background: rgba(63, 95, 154, 0.12);
+  border-color: rgba(63, 95, 154, 0.5);
+}
+
+.tag.lang.en {
+  color: #2F7468;
+  background: rgba(79, 163, 150, 0.14);
+  border-color: rgba(79, 163, 150, 0.5);
+}
+
+.track-row h3 .tag.lang {
+  margin: 0 0 0 8px;
+  vertical-align: middle;
+  font-size: 11px;
 }
