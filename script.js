@@ -35,6 +35,11 @@ document.querySelectorAll('[data-year]').forEach(function (el) {
 // Custom audio players
 // Audio files are not linked directly. Each <audio data-track="id"> asks the
 // gateway worker for a short-lived signed URL, then plays that URL.
+// UI strings (page language follows <html lang>)
+var STR = document.documentElement.lang === 'fr'
+  ? { soon: 'Bientôt disponible', seek: 'Position de lecture' }
+  : { soon: 'Coming soon', seek: 'Seek' };
+
 var GATEWAY = 'https://gateway.morning-grass-4f3e.workers.dev';
 var TICKET_MARGIN_MS = 30000; // refresh a ticket that expires within 30s
 
@@ -86,7 +91,7 @@ document.querySelectorAll('.player').forEach(function (player) {
     if (track) track.style.display = 'none';
     if (timeEl) {
       timeEl.classList.add('coming-soon');
-      timeEl.textContent = 'Coming soon';
+      timeEl.textContent = STR.soon;
     }
   }
 
@@ -196,7 +201,7 @@ document.querySelectorAll('.player').forEach(function (player) {
     // Make the seek bar usable by keyboard and screen readers
     track.setAttribute('role', 'slider');
     track.setAttribute('tabindex', '0');
-    track.setAttribute('aria-label', 'Seek');
+    track.setAttribute('aria-label', STR.seek);
     track.setAttribute('aria-valuemin', '0');
     track.setAttribute('aria-valuemax', '100');
     track.setAttribute('aria-valuenow', '0');

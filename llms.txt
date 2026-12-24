@@ -8,3 +8,10 @@
 - [About](https://vo.amandine-jala.com/about.html)
 - [Resume](https://vo.amandine-jala.com/resume.html)
 - [Contact](https://vo.amandine-jala.com/contact.html): contact@amandine-jala.com
+
+## Version française
+- [Accueil](https://vo.amandine-jala.com/fr/): démos publicité et narration
+- [Démos](https://vo.amandine-jala.com/fr/demos.html)
+- [À propos](https://vo.amandine-jala.com/fr/about.html)
+- [CV](https://vo.amandine-jala.com/fr/resume.html)
+- [Contact](https://vo.amandine-jala.com/fr/contact.html): contact@amandine-jala.com
