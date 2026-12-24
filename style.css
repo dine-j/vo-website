@@ -606,6 +606,18 @@ section {
 .resume-list li .name { font-weight: 600; }
 .resume-list li .detail { color: var(--text-soft); font-size: 14px; }
 
+/* Training: one card per school, school name highlighted */
+.resume-school { background: var(--card-bg); border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow); }
+.resume-school + .resume-school { margin-top: 14px; }
+.resume-school-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 10px; border-bottom: 2px solid rgba(226, 116, 94, 0.2); }
+.resume-school-head .name { font-weight: 700; font-size: 18px; }
+.resume-school-head .year { font-weight: 600; font-size: 15px; color: var(--primary-dark); }
+.resume-courses { list-style: none; margin: 0; padding: 0; }
+.resume-courses li { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 10px 0; }
+.resume-courses li:last-child { padding-bottom: 0; }
+.resume-courses li + li { border-top: 1px solid rgba(34, 30, 27, 0.08); }
+.resume-courses .detail { color: var(--text-soft); font-size: 14px; }
+
 /* ===== Contact page ===== */
 .contact-card {
   max-width: 560px;
