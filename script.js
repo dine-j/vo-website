@@ -2,7 +2,7 @@
 document.documentElement.classList.add('js');
 
 // Umami custom events. Safe if the tracker is missing (ad blockers, offline).
-function track(name, data) {
+function trackEvent(name, data) {
   try {
     if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data);
   } catch (e) { /* analytics must never break the page */ }
@@ -15,7 +15,7 @@ document.querySelectorAll('[data-nav-toggle]').forEach(function (btn) {
     var links = document.querySelector('.nav-links');
     var open = links.classList.toggle('open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    track('nav-toggle', { state: open ? 'open' : 'close' });
+    trackEvent('nav-toggle', { state: open ? 'open' : 'close' });
   });
 });
 
@@ -198,13 +198,13 @@ document.querySelectorAll('.player').forEach(function (player) {
   audio.addEventListener('play', function () {
     if (playedAt !== null) return;
     playedAt = Date.now();
-    track('audio-play', { track: trackId, position: Math.round(audio.currentTime || 0) });
+    trackEvent('audio-play', { track: trackId, position: Math.round(audio.currentTime || 0) });
   });
   audio.addEventListener('pause', function () {
     if (playedAt === null) return;
     var listened = Math.round((Date.now() - playedAt) / 1000);
     playedAt = null;
-    track('audio-pause', {
+    trackEvent('audio-pause', {
       track: trackId,
       position: Math.round(audio.currentTime || 0),
       listened: listened,
