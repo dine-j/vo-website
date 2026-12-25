@@ -1,6 +1,13 @@
 // Marks JS as available, so CSS only hides .reveal sections when they can be revealed
 document.documentElement.classList.add('js');
 
+// Umami custom events. Safe if the tracker is missing (ad blockers, offline).
+function track(name, data) {
+  try {
+    if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data);
+  } catch (e) { /* analytics must never break the page */ }
+}
+
 // Mobile nav toggle
 document.querySelectorAll('[data-nav-toggle]').forEach(function (btn) {
   btn.setAttribute('aria-expanded', 'false');
@@ -8,6 +15,7 @@ document.querySelectorAll('[data-nav-toggle]').forEach(function (btn) {
     var links = document.querySelector('.nav-links');
     var open = links.classList.toggle('open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    track('nav-toggle', { state: open ? 'open' : 'close' });
   });
 });
 
@@ -181,6 +189,27 @@ document.querySelectorAll('.player').forEach(function (player) {
     } else {
       startPlayback();
     }
+  });
+
+  // Analytics: fired from the audio element itself so every start/stop is
+  // captured (button, another player taking over, end of track).
+  // 'listened' = wall-clock seconds since this play started; 'position' = where it stopped.
+  var playedAt = null;
+  audio.addEventListener('play', function () {
+    if (playedAt !== null) return;
+    playedAt = Date.now();
+    track('audio-play', { track: trackId, position: Math.round(audio.currentTime || 0) });
+  });
+  audio.addEventListener('pause', function () {
+    if (playedAt === null) return;
+    var listened = Math.round((Date.now() - playedAt) / 1000);
+    playedAt = null;
+    track('audio-pause', {
+      track: trackId,
+      position: Math.round(audio.currentTime || 0),
+      listened: listened,
+      completed: audio.ended
+    });
   });
 
   audio.addEventListener('pause', function () { wantPlay = false; setPlaying(false); });
